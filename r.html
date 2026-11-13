@@ -116,7 +116,7 @@ var LABELS={formula:["Formula Sheet","#C8102E"],accom:["Step by Step","#1F5FAD"]
   fetch(id+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(p){
     var d=p[k];if(!d)return fail("This resource isn’t ready yet. Ask your teacher.");
     var L=LABELS[k];document.title=(d.title||L[0]);
-    var head='<div class="r-head" style="--rc:'+L[1]+'"><img src="'+LOGO+'" alt=""><div><b>'+esc(d.title||L[0])+'</b><span>Lessons '+esc(p.lessons)+' · '+esc(p.title)+'</span></div></div>';
+    var head='<div class="r-head" style="--rc:'+L[1]+'"><img src="'+LOGO+'" alt=""><div><b>'+esc(d.title||L[0])+'</b><span>'+(p.lessons?'Lessons '+esc(p.lessons)+' · ':'')+esc(p.title)+'</span></div></div>';
     var blocks=resBlocks(k,d,{content:{title:p.title,lessons:p.lessons}});
     if(k==="accom")blocks=blocks.map(function(b){return b.indexOf('class="r-answers"')>-1?b.replace('<div class="r-answers"><b>','<details class="r-answers"><summary>').replace('</b>','</summary>').replace(/<\/div>$/,'</details>'):b});
     app.innerHTML=head+blocks.map(function(b){return '<div class="r-blk">'+b+'</div>'}).join("");
