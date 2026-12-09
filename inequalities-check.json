@@ -1,0 +1,15 @@
+{
+  "id": "inequalities-check",
+  "lessons": "",
+  "title": "Inequalities Quick Check",
+  "grade": "Grade 7",
+  "answers": {
+    "title": "Answer Key: Inequalities Quick Check",
+    "items": [
+      {"n": "1", "q": "−3x > 9", "steps": ["Divide both sides by −3.", "Dividing by a negative → flip > to <."], "answer": "x < −3", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": -3, "closed": false, "dir": "left"}},
+      {"n": "2", "q": "Gym: AED 50 to join + AED 15 per class, at most AED 140", "steps": ["Inequality: 50 + 15c ≤ 140", "Subtract 50: 15c ≤ 90", "Divide by 15: c ≤ 6"], "answer": "50 + 15c ≤ 140 → c ≤ 6. Noor can take 6 classes or fewer."},
+      {"n": "3", "q": "2x + 3 ≤ 11", "steps": ["Subtract 3: 2x ≤ 8", "Divide by 2: x ≤ 4"], "answer": "x ≤ 4", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": 4, "closed": true, "dir": "left"}},
+      {"n": "4", "q": "x ÷ 3 − 2 > −4", "steps": ["Add 2: x ÷ 3 > −2", "Multiply by 3: x > −6"], "answer": "x > −6", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": -6, "closed": false, "dir": "right"}}
+    ]
+  }
+}
