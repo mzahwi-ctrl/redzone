@@ -69,9 +69,22 @@ function nlSvg(d){
   (Array.isArray(d.points)?d.points:[]).slice(0,6).forEach(p=>{const v=+p.value;if(!(v>=min&&v<=max))return;s+=`<circle cx="${x(v)}" cy="10" r="2" fill="#4B1D6B"/>`+(p.label?`<text x="${x(v)}" y="5.5" font-size="5" text-anchor="middle" font-family="Lexend,Arial" fill="#4B1D6B" font-weight="700">${esc(String(p.label).slice(0,14))}</text>`:"")});
   return s+"</svg>";
 }
+function ineqSvg(d){
+  const min=Math.max(-20,Math.min(0,Math.round(+d.min||-5))),max=Math.min(20,Math.max(min+2,Math.round(+d.max||5)));
+  const n=max-min,W=120,x=v=>8+(v-min)*(W-16)/n,v=+d.value,C="#C8102E";
+  let s=`<svg viewBox="0 -2 ${W} 24" style="width:100%;max-width:${W}mm;display:block;margin:1.5mm 0"><line x1="3" y1="10" x2="${W-3}" y2="10" stroke="#222" stroke-width=".4"/><path d="M3 10 l2.4 -1.6 v3.2z M${W-3} 10 l-2.4 -1.6 v3.2z" fill="#222"/>`;
+  for(let t=min;t<=max;t++)s+=`<line x1="${x(t)}" y1="8.2" x2="${x(t)}" y2="11.8" stroke="#222" stroke-width=".3"/><text x="${x(t)}" y="16.5" font-size="4.6" text-anchor="middle" font-family="Arial" fill="#222">${t<0?"−"+(-t):t}</text>`;
+  if(v>=min&&v<=max){
+    if(d.dir==="right")s+=`<line x1="${x(v)}" y1="10" x2="${W-6}" y2="10" stroke="${C}" stroke-width="1.6"/><path d="M${W-2} 10 l-4.5 -2.6 v5.2z" fill="${C}"/>`;
+    if(d.dir==="left")s+=`<line x1="6" y1="10" x2="${x(v)}" y2="10" stroke="${C}" stroke-width="1.6"/><path d="M2 10 l4.5 -2.6 v5.2z" fill="${C}"/>`;
+    s+=`<circle cx="${x(v)}" cy="10" r="2" fill="${d.closed?C:"#fff"}" stroke="${C}" stroke-width=".9"/>`;
+  }
+  return s+"</svg>";
+}
 function diagram(d){
   if(!d||typeof d!=="object")return"";
   if(d.type==="numberline")return nlSvg(d);
+  if(d.type==="ineq")return ineqSvg(d);
   if(d.type==="bar"){const n=Math.max(1,Math.min(12,Math.round(+d.parts||4))),k=Math.max(0,Math.min(n,Math.round(+d.shaded||0)));
     return `<div class="r-bar">${Array.from({length:n},(_,i)=>`<i class="${i<k?"on":""}"></i>`).join("")}</div>${d.label?`<div class="r-cap">${esc(d.label)}</div>`:""}`}
   if(d.type==="table"&&Array.isArray(d.rows))return `<table class="r-tbl">${d.rows.slice(0,4).map((r,i)=>`<tr>${(Array.isArray(r)?r:[r]).slice(0,4).map(v=>i?`<td>${esc(v)}</td>`:`<th>${esc(v)}</th>`).join("")}</tr>`).join("")}</table>`;
@@ -83,7 +96,7 @@ function resHeader(z,label,color){
 }
 const uniqBy=(arr,f)=>{const seen=new Set();return (Array.isArray(arr)?arr:[]).filter(x=>{const k=String(f(x)||"").trim().toLowerCase();if(!k||seen.has(k))return false;seen.add(k);return true})};
 function resBlocks(key,d,z){
-  const B=[];const c=z.content;d={...d,items:uniqBy(d.items,x=>x.name),skills:uniqBy(d.skills,x=>x.name),words:uniqBy(d.words,x=>x.en),phrases:uniqBy(d.phrases,x=>x.en)};
+  const B=[];const c=z.content;const raw=d;d={...d,items:uniqBy(d.items,x=>x.name),skills:uniqBy(d.skills,x=>x.name),words:uniqBy(d.words,x=>x.en),phrases:uniqBy(d.phrases,x=>x.en)};
   if(key==="formula"){
     (d.items||[]).forEach((it,i)=>B.push(`<div class="r-card"><div class="r-name">${i+1}. ${esc(it.name)}</div><div class="r-formula">${esc(it.formula)}</div><p>${esc(it.meaning)}</p>
       ${it.example?`<div class="r-ex"><b>Guided practice:</b> ${esc(it.example.question)}<ol>${(it.example.steps||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div class="r-ans">Answer: ${esc(it.example.answer)}</div></div>`:""}</div>`));
@@ -97,6 +110,8 @@ function resBlocks(key,d,z){
     });
     const ans=(d.skills||[]).map((sk,i)=>sk.tryIt?`<li>Skill ${i+1}: ${esc(sk.tryIt.answer)}</li>`:"").join("");
     if(ans)B.push(`<div class="r-answers"><b>Answers to “Try it”</b><ol style="list-style:none;padding:0">${ans}</ol></div>`);
+  }else if(key==="answers"){
+    (Array.isArray(raw.items)?raw.items:[]).forEach(it=>B.push(`<div class="r-card"><div class="r-name">${esc(it.n)}. ${esc(it.q)}</div>${(it.steps||[]).length?`<ol style="margin:6px 0;padding-left:24px">${it.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}<div class="r-ans">Answer: ${esc(it.answer)}</div>${diagram(it.diagram)}</div>`));
   }else{
     const words=d.words||[];
     for(let i=0;i<words.length;i+=4){
@@ -107,7 +122,7 @@ function resBlocks(key,d,z){
   return B;
 }
 
-var LABELS={formula:["Formula Sheet","#C8102E"],accom:["Step by Step","#1F5FAD"],ell:["ELL Support","#2E8B57"]};
+var LABELS={formula:["Formula Sheet","#C8102E"],accom:["Step by Step","#1F5FAD"],ell:["ELL Support","#2E8B57"],answers:["Answer Key","#4B1D6B"]};
 (function(){
   var app=document.getElementById("app");
   var q=new URLSearchParams(location.search),id=(q.get("l")||"").replace(/[^A-Za-z0-9_-]/g,""),k=q.get("k")||"";

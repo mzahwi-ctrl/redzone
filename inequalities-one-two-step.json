@@ -1,0 +1,178 @@
+{
+  "id": "inequalities-one-two-step",
+  "lessons": "",
+  "title": "One-Step and Two-Step Inequalities",
+  "grade": "Grade 7",
+  "formula": {
+    "title": "Formula Sheet: Inequalities",
+    "items": [
+      {
+        "name": "Inequality symbols",
+        "formula": ">  more than     <  less than     ≥  at least     ≤  at most",
+        "meaning": "An inequality compares two amounts that may not be equal. It has many solutions.",
+        "example": {
+          "question": "Write “x is at least 2” with a symbol.",
+          "steps": ["“At least 2” means 2 or more."],
+          "answer": "x ≥ 2"
+        }
+      },
+      {
+        "name": "Graphing on a number line",
+        "formula": "<  >  → open circle ○        ≤  ≥  → closed circle ●",
+        "meaning": "Open circle: the number is NOT a solution. Closed circle: the number IS a solution. Shade toward all the other solutions.",
+        "example": {
+          "question": "How do you graph x < 1?",
+          "steps": ["< means open circle at 1.", "x is less than 1, so shade to the LEFT."],
+          "answer": "Open circle at 1, arrow to the left"
+        }
+      },
+      {
+        "name": "Adding or subtracting",
+        "formula": "x + a > b  →  x > b − a",
+        "meaning": "Undo + or − on both sides. The sign stays the same.",
+        "example": {
+          "question": "Solve x − 3 ≤ 2.",
+          "steps": ["Add 3 to both sides: x − 3 + 3 ≤ 2 + 3"],
+          "answer": "x ≤ 5"
+        }
+      },
+      {
+        "name": "Multiplying or dividing by a POSITIVE number",
+        "formula": "ax > b  →  x > b ÷ a   (a > 0)",
+        "meaning": "Undo × or ÷ on both sides. The sign stays the same.",
+        "example": {
+          "question": "Solve 5x < 20.",
+          "steps": ["Divide both sides by 5: 5x ÷ 5 < 20 ÷ 5"],
+          "answer": "x < 4"
+        }
+      },
+      {
+        "name": "Multiplying or dividing by a NEGATIVE number",
+        "formula": "−ax > b  →  x < b ÷ (−a)   FLIP the sign!",
+        "meaning": "When you multiply or divide both sides by a negative number, reverse the inequality sign.",
+        "example": {
+          "question": "Solve −2x ≥ 8.",
+          "steps": ["Divide both sides by −2.", "Dividing by a negative → flip ≥ to ≤."],
+          "answer": "x ≤ −4"
+        }
+      },
+      {
+        "name": "Two-step inequalities",
+        "formula": "ax + b > c  →  ① undo + / −   ② undo × / ÷",
+        "meaning": "Work backwards: first undo adding or subtracting, then undo multiplying or dividing. Flip the sign only if you × or ÷ by a negative.",
+        "example": {
+          "question": "Solve 2x + 1 > 7.",
+          "steps": ["Subtract 1: 2x > 6", "Divide by 2: x > 3"],
+          "answer": "x > 3"
+        }
+      },
+      {
+        "name": "Writing from a situation",
+        "formula": "start amount + rate × variable  (symbol)  limit",
+        "meaning": "Find the fixed amount, the amount per item, and the limit. Choose the symbol from the key words.",
+        "example": {
+          "question": "A gym costs AED 20 to join plus AED 5 per class. Ali can spend no more than AED 60.",
+          "steps": ["Fixed: 20. Per class: 5c. Limit: 60.", "“No more than” → ≤"],
+          "answer": "20 + 5c ≤ 60"
+        }
+      }
+    ]
+  },
+  "accom": {
+    "title": "Step by Step: Inequalities",
+    "intro": "An inequality is like a balance that is NOT level. We solve it almost like an equation. Let’s go one small step at a time.",
+    "skills": [
+      {
+        "name": "Graph an inequality",
+        "bigIdea": "Circle first, then shade.",
+        "steps": [
+          {"text": "Look at x ≥ 2. Find 2 on the number line."},
+          {"text": "≥ has a line under it, so draw a CLOSED circle (●) at 2.", "diagram": {"type": "ineq", "min": -5, "max": 5, "value": 2, "closed": true, "dir": "none"}},
+          {"text": "x is greater than 2, so shade to the RIGHT.", "diagram": {"type": "ineq", "min": -5, "max": 5, "value": 2, "closed": true, "dir": "right"}}
+        ],
+        "tryIt": {"question": "Graph x < −1.", "hint": "< → open circle. Less → left.", "answer": "Open circle at −1, shade left"}
+      },
+      {
+        "name": "Solve a one-step inequality",
+        "bigIdea": "Do the opposite operation to both sides.",
+        "steps": [
+          {"text": "Look at x + 4 < 6. The number added to x is 4."},
+          {"text": "Subtract 4 from BOTH sides: x + 4 − 4 < 6 − 4."},
+          {"text": "Work it out: x < 2.", "diagram": {"type": "ineq", "min": -5, "max": 5, "value": 2, "closed": false, "dir": "left"}}
+        ],
+        "tryIt": {"question": "Solve x − 5 ≥ −2.", "hint": "Add 5 to both sides.", "answer": "x ≥ 3"}
+      },
+      {
+        "name": "Dividing by a negative number",
+        "bigIdea": "× or ÷ by a negative → FLIP the sign.",
+        "steps": [
+          {"text": "Look at −3x > 6. x is multiplied by −3."},
+          {"text": "Divide BOTH sides by −3. Because −3 is negative, flip > to <."},
+          {"text": "Work it out: x < −2.", "diagram": {"type": "ineq", "min": -5, "max": 5, "value": -2, "closed": false, "dir": "left"}},
+          {"text": "Check with x = −3: −3 × (−3) = 9, and 9 > 6 ✓"}
+        ],
+        "tryIt": {"question": "Solve −5x ≤ 15.", "hint": "Divide by −5 and flip the sign.", "answer": "x ≥ −3"}
+      },
+      {
+        "name": "Solve a two-step inequality",
+        "bigIdea": "First undo + / −, then undo × / ÷.",
+        "steps": [
+          {"text": "Look at 4x − 3 ≤ 5."},
+          {"text": "Step 1: add 3 to both sides: 4x ≤ 8."},
+          {"text": "Step 2: divide both sides by 4: x ≤ 2.", "diagram": {"type": "ineq", "min": -5, "max": 5, "value": 2, "closed": true, "dir": "left"}}
+        ],
+        "tryIt": {"question": "Solve 2x + 5 > 1.", "hint": "Subtract 5, then divide by 2.", "answer": "x > −2"}
+      },
+      {
+        "name": "Write an inequality from a story",
+        "bigIdea": "Fixed amount + amount per item, then the symbol, then the limit.",
+        "steps": [
+          {"text": "A cinema ticket is AED 30 and popcorn is AED 6 per box. Huda can spend at most AED 54."},
+          {"text": "Fixed amount: 30. Per box: 6b. Limit: 54."},
+          {"text": "“At most” means ≤. So: 30 + 6b ≤ 54."},
+          {"text": "Solve: 6b ≤ 24, so b ≤ 4. Huda can buy 4 boxes or fewer."}
+        ],
+        "tryIt": {"question": "A phone plan costs AED 25 plus AED 3 per GB. Sami wants to pay less than AED 40. Write the inequality.", "hint": "Fixed 25, per GB 3g, “less than” → <.", "answer": "25 + 3g < 40"}
+      }
+    ]
+  },
+  "ell": {
+    "title": "ELL Support: Inequalities",
+    "words": [
+      {"en": "inequality", "defEn": "A math sentence that uses >, <, ≥ or ≤.", "example": "x + 2 > 5", "ar": "متباينة", "defAr": "جملة رياضية تستخدم > أو < أو ≥ أو ≤."},
+      {"en": "greater than (>)", "defEn": "Bigger than a number.", "example": "x > 4", "ar": "أكبر من", "defAr": "أكبر من عدد ما."},
+      {"en": "less than (<)", "defEn": "Smaller than a number.", "example": "x < 4", "ar": "أصغر من", "defAr": "أصغر من عدد ما."},
+      {"en": "at least (≥)", "defEn": "That number or more.", "example": "at least 10 → x ≥ 10", "ar": "على الأقل", "defAr": "هذا العدد أو أكثر."},
+      {"en": "at most / no more than (≤)", "defEn": "That number or less.", "example": "at most 10 → x ≤ 10", "ar": "على الأكثر / لا يزيد عن", "defAr": "هذا العدد أو أقل."},
+      {"en": "solution", "defEn": "A number that makes the inequality true.", "example": "6 is a solution of x > 4", "ar": "حل", "defAr": "عدد يجعل المتباينة صحيحة."},
+      {"en": "number line", "defEn": "A line that shows numbers in order.", "example": "−3 −2 −1 0 1 2 3", "ar": "خط الأعداد", "defAr": "خط يُظهر الأعداد بالترتيب."},
+      {"en": "open circle (○)", "defEn": "Used for < and >. The number is not included.", "example": "x > 2", "ar": "دائرة مفتوحة", "defAr": "تُستخدم مع < و >. العدد غير مشمول."},
+      {"en": "closed circle (●)", "defEn": "Used for ≤ and ≥. The number is included.", "example": "x ≥ 2", "ar": "دائرة مغلقة", "defAr": "تُستخدم مع ≤ و ≥. العدد مشمول."},
+      {"en": "reverse / flip the sign", "defEn": "Change > to < (or ≤ to ≥) after × or ÷ by a negative.", "example": "−2x > 6 → x < −3", "ar": "اعكس الإشارة", "defAr": "غيّر > إلى < بعد الضرب أو القسمة على عدد سالب."},
+      {"en": "two-step", "defEn": "Needs two operations to get x alone.", "example": "3x − 1 ≤ 8", "ar": "خطوتان", "defAr": "تحتاج إلى عمليتين لإيجاد x."},
+      {"en": "graph", "defEn": "Show the solutions on a number line.", "example": "● at 3, shade right", "ar": "مثّل بيانيًا", "defAr": "أظهر الحلول على خط الأعداد."}
+    ],
+    "phrases": [
+      {"en": "The key words are … so the symbol is …", "ar": "الكلمات المفتاحية هي … إذن الرمز هو …"},
+      {"en": "First I … both sides, then I …", "ar": "أولاً … الطرفين، ثم …"},
+      {"en": "I divided by a negative, so I flipped the sign.", "ar": "قسمت على عدد سالب، لذلك عكست الإشارة."},
+      {"en": "I use an open / closed circle because …", "ar": "أستخدم دائرة مفتوحة / مغلقة لأن …"},
+      {"en": "The solution means … can be … or more / or less.", "ar": "الحل يعني أن … يمكن أن يكون … أو أكثر / أو أقل."}
+    ]
+  },
+  "answers": {
+    "title": "Answer Key: Inequalities Practice",
+    "items": [
+      {"n": "1", "q": "x + 7 > 3", "steps": ["Subtract 7 from both sides: x > 3 − 7"], "answer": "x > −4", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": -4, "closed": false, "dir": "right"}},
+      {"n": "2", "q": "−4x ≤ 12", "steps": ["Divide both sides by −4.", "Dividing by a negative → flip ≤ to ≥."], "answer": "x ≥ −3", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": -3, "closed": true, "dir": "right"}},
+      {"n": "3", "q": "n ÷ 5 < −1", "steps": ["Multiply both sides by 5: n < −1 × 5"], "answer": "n < −5", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": -5, "closed": false, "dir": "left"}},
+      {"n": "4", "q": "Taxi: AED 12 start + AED 2 per km, at most AED 40", "steps": ["Inequality: 12 + 2k ≤ 40", "Subtract 12: 2k ≤ 28", "Divide by 2: k ≤ 14"], "answer": "12 + 2k ≤ 40 → k ≤ 14. Omar can travel 14 km or less."},
+      {"n": "5", "q": "Notebook AED 14 + pens AED 4 each, AED 50", "steps": ["Inequality: 14 + 4p ≤ 50", "Subtract 14: 4p ≤ 36", "Divide by 4: p ≤ 9"], "answer": "14 + 4p ≤ 50 → p ≤ 9. Mariam can buy 9 pens or fewer."},
+      {"n": "6", "q": "Club: 36 points + 12 per activity, more than 120", "steps": ["Inequality: 36 + 12a > 120", "Subtract 36: 12a > 84", "Divide by 12: a > 7"], "answer": "36 + 12a > 120 → a > 7. They need 8 or more activities."},
+      {"n": "7", "q": "Tank: 200 L, loses 15 L per hour, less than 50 L", "steps": ["Inequality: 200 − 15h < 50", "Subtract 200: −15h < −150", "Divide by −15 and flip: h > 10"], "answer": "200 − 15h < 50 → h > 10. After more than 10 hours."},
+      {"n": "8", "q": "3x − 5 ≥ 7", "steps": ["Add 5: 3x ≥ 12", "Divide by 3: x ≥ 4"], "answer": "x ≥ 4", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": 4, "closed": true, "dir": "right"}},
+      {"n": "9", "q": "x ÷ 2 + 6 < 4", "steps": ["Subtract 6: x ÷ 2 < −2", "Multiply by 2: x < −4"], "answer": "x < −4", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": -4, "closed": false, "dir": "left"}},
+      {"n": "10", "q": "−2x + 3 > 9", "steps": ["Subtract 3: −2x > 6", "Divide by −2 and flip: x < −3"], "answer": "x < −3", "diagram": {"type": "ineq", "min": -8, "max": 8, "value": -3, "closed": false, "dir": "left"}}
+    ]
+  }
+}
